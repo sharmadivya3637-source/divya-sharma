@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Web Project</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+/* NAVBAR */
+.navbar {
+    background-color: #333;
+    padding: 10px;
+    text-align: center;
+}
+
+.navbar a {
+    color: white;
+    margin: 10px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.navbar a:hover {
+    color: yellow;
+}
+
+/* SECTION */
+.section {
+    padding: 40px;
+    text-align: center;
+}
+
+/* BOX */
+.box {
+    padding: 20px;
+    border: 1px solid #ccc;
+    width: 50%;
+    margin: auto;
+    background-color: #f9f9f9;
+}
+
+/* FLEXBOX */
+.container {
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+}
+
+.column {
+    flex: 1;
+    padding: 20px;
+    border: 2px solid black;
+    background: #fff;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+    }
+}
+
+/* FOOTER */
+.footer {
+    background-color: #333;
+    color: white;
+    text-align: center;
+    padding: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <a href="#home">Home</a>
+    <a href="#dynamic">Dynamic Button</a>
+    <a href="#events">Events</a>
+    <a href="#layout">Layout</a>
+</div>
+
+<!-- HOME -->
+<div class="section" id="home">
+    <h1>Welcome to My Website</h1>
+    <p>This website includes JavaScript events, dynamic content and layout.</p>
+</div>
+
+<!-- DYNAMIC BUTTON -->
+<div class="section" id="dynamic">
+    <h2>Dynamic Content</h2>
+    <div class="box" id="contentBox">
+        Click button to change content
+    </div>
+    <br>
+    <button onclick="changeContent()">Click Me</button>
+</div>
+
+<!-- JAVASCRIPT EVENTS -->
+<div class="section" id="events">
+    <h2>JavaScript Events</h2>
+
+    <!-- onclick -->
+    <h3 onclick="changeText(this)">Click this text!</h3>
+
+    <!-- mouseover -->
+    <div onmouseover="mOver(this)" onmouseout="mOut(this)" 
+    style="background:#D94A38; padding:30px; width:200px; margin:auto;">
+        Mouse Over Me
+    </div>
+
+    <br>
+
+    <!-- mousedown -->
+    <div onmousedown="mDown(this)" onmouseup="mUp(this)"
+    style="background:#D94A38; padding:30px; width:200px; margin:auto;">
+        Click Me
+    </div>
+</div>
+
+<!-- FLEXBOX LAYOUT -->
+<div class="section" id="layout">
+    <h2>Two Column Layout</h2>
+
+    <div class="container">
+        <div class="column">
+            <h3>Left Column</h3>
+            <p>This is left content.</p>
+        </div>
+
+        <div class="column">
+            <h3>Right Column</h3>
+            <p>This is right content.</p>
+        </div>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+    <p>© 2026 My Website | Made by You 😎</p>
+</div>
+
+<!-- JAVASCRIPT -->
+<script>
+function changeContent() {
+    document.getElementById("contentBox").innerHTML = "Content Changed!";
+}
+
+function changeText(id) {
+    id.innerHTML = "You Clicked!";
+}
+
+function mOver(obj) {
+    obj.innerHTML = "Thank You";
+}
+
+function mOut(obj) {
+    obj.innerHTML = "Mouse Over Me";
+}
+
+function mDown(obj) {
+    obj.style.backgroundColor = "#1ec5e5";
+    obj.innerHTML = "Release Me";
+}
+
+function mUp(obj) {
+    obj.style.backgroundColor = "#D94A38";
+    obj.innerHTML = "Thank You";
+}
+</script>
+
+</body>
+</html>
